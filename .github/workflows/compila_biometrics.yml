@@ -28,13 +28,18 @@ jobs:
 
     - name: Instalando dependencias
       uses: r-lib/actions/setup-r-dependencies@v2
-
+      
+    - name: Instalando datana desde labPackages
+      run: |
+        R CMD INSTALL "$GITHUB_WORKSPACE/datana.tar.gz"
+        
     - name: Instalando latex
       uses: r-lib/actions/setup-tinytex@v2
 
     - name: Corriendo 00maestroCreador.r
       run: |
         cd elotrorepo
+        
         Rscript 00maestroCreador.r
         rm -f ../biometrics*.tar.gz
         cp biometrics*.tar.gz ../biometrics.tar.gz
