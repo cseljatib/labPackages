@@ -33,8 +33,8 @@ jobs:
       
     - name: Instalando datana desde labPackages
       run: |
-        R CMD INSTALL "$GITHUB_WORKSPACE/datana.tar.gz"
-      
+        R.exe CMD INSTALL "$env:GITHUB_WORKSPACE\datana.zip"
+        
     - name: Instalando latex
       uses: r-lib/actions/setup-tinytex@v2
       
